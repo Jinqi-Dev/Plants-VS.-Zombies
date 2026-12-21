@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plants vs. Zombies — Feedback Video &amp; Fan Work Library</title>
+<style>
+  :root{
+    --bg:#f6f8f3; --card:#ffffff; --ink:#1f2a1d; --muted:#6b7a67;
+    --line:#e2e8dc; --green:#2f8f3e; --green-soft:#eaf4e6;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);line-height:1.6;
+    font-family:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ===== 顶部 ===== */
+  .hero{background:linear-gradient(180deg,#ffffff 0%,#f1f7ed 100%);border-bottom:1px solid var(--line);padding:52px 0 34px}
+  .hero h1{margin:0 0 16px;font-size:clamp(24px,3.4vw,38px);line-height:1.28;letter-spacing:-.5px;max-width:900px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--green-soft);color:#2a6b34;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500}
+
+  /* ===== 版块 ===== */
+  section{padding:44px 0 4px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+  .num{font-size:13px;font-weight:700;color:var(--green);letter-spacing:1px;font-variant-numeric:tabular-nums}
+  h2{margin:0;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.3px}
+
+  /* ===== 内容网格（图片 / 视频 / B站 混排）===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;align-items:start}
+  .card{
+    margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    transition:transform .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(31,42,29,.08)}
+  .card img{display:block;width:100%;height:200px;object-fit:contain;background:#fbfcfa;padding:10px}
+  .card video{display:block;width:100%;background:#0d120c;aspect-ratio:16/9;object-fit:contain}
+  .cap{padding:10px 13px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
+  .cap strong{display:block;color:var(--ink);font-size:14.5px;font-weight:600;margin-bottom:2px}
+
+  /* ===== B站嵌入 ===== */
+  .ratio{position:relative;width:100%;padding-top:56.25%;background:#0d120c}
+  .ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .link-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .link-row a{font-size:13px;text-decoration:none;border-bottom:1px solid rgba(47,143,62,.35);white-space:nowrap}
+
+  /* ===== 空状态 ===== */
+  .empty{border:1px dashed #cfd9c8;border-radius:14px;padding:20px;color:var(--muted);font-size:14px;background:#fbfdfa}
+  .empty code{background:#eef3ea;padding:1px 5px;border-radius:4px;font-size:13px}
+
+  footer{margin-top:52px;padding:26px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:560px){
+    .hero{padding:38px 0 26px}
+    section{padding:32px 0 2px}
+    .card img{height:170px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Plants vs. Zombies — Feedback Video &amp; Fan Work Library</h1>
+    <div class="tags">
+      <span class="tag">Not affiliated with EA, PopCap, Talkweb or Miniwan</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== 01 Background Music ===== -->
+  <section id="music">
+    <div class="sec-head"><span class="num">01</span><h2>Background Music</h2></div>
+    <div class="grid" id="music-grid"></div>
+  </section>
+
+  <!-- ===== 02 Fan Work ===== -->
+  <section id="fanwork">
+    <div class="sec-head"><span class="num">02</span><h2>Fan Work</h2></div>
+    <div class="grid" id="fanwork-grid"></div>
+  </section>
+
+  <!-- ===== 03 Feedback Videos ===== -->
+  <section id="feedback">
+    <div class="sec-head"><span class="num">03</span><h2>Feedback Videos</h2></div>
+    <div class="grid" id="feedback-grid"></div>
+  </section>
+
+  <footer>
+    <p>Fan-made content. All game assets, music and trademarks belong to their respective owners.</p>
+    <p>Made by Jinqi.</p>
+  </footer>
+
+</main>
+
+<script>
+/* ================================================================
+   你只需要改下面三个列表，页面三个版块的内容就全出来了。
+   其余代码一概不用动。
+   ----------------------------------------------------------------
+   ① music：只放链接。两种写法任选
+        { type:"bili", bvid:"BV1xx411c7mD", title:"关卡名" }     ← B站视频
+        { type:"link", url:"https://...", title:"标题" }          ← 其它网址
+   ② fanwork / feedback：图片和视频都能放
+        { type:"image", src:"fanwork/xxx.png", title:"说明" }
+        { type:"video", src:"feedback/xxx.mp4", title:"说明" }
+      视频如果放 Release，src 就写完整网址：
+        "https://github.com/用户名/仓库/releases/download/videos-v1/xxx.mp4"
+   ================================================================ */
+
+const REPO = "https://github.com/Jinqi-Dev/Plants-VS.-Zombies/releases/download/videos-v1/";
+
+const CONFIG = {
+
+  // ① 背景音乐：只放链接
+  music: [
+    // { type:"bili", bvid:"BV1xx411c7mD", title: "China-only level music" },
+  ],
+
+  // ② 同人作品：图片 + 视频
+  fanwork: [
+    // { type:"image", src:"fanwork/peek_x128.png", title: "Peeking" },
+    // { type:"video", src: REPO + "fanwork-01.mp4", title: "My animation" },
+  ],
+
+  // ③ 反馈视频：图片 + 视频
+  feedback: [
+    // { type:"video", src: REPO + "demo-01.mp4", title: "Bug demo 1" },
+  ]
+};
+
+/* ================= 以下不用改 ================= */
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* B站卡片 */
+function biliCard(item){
+  const bvid = esc(item.bvid);
+  const player = "https://player.bilibili.com/player.html?bvid=" + bvid +
+                 "&page=1&high_quality=1&danmaku=0&autoplay=0";
+  const page = "https://www.bilibili.com/video/" + bvid;
+  return '<figure class="card">' +
+           '<div class="ratio"><iframe src="' + player + '" scrolling="no" frameborder="0" allowfullscreen loading="lazy"></iframe></div>' +
+           '<figcaption class="cap">' +
+             '<div class="link-row">' +
+               '<strong>' + esc(item.title || "Background music") + '</strong>' +
+               '<a href="' + page + '" target="_blank" rel="noopener">Open on Bilibili &rarr;</a>' +
+             '</div>' +
+           '</figcaption>' +
+         '</figure>';
+}
+
+/* 普通链接卡片（不嵌播放器，只跳转） */
+function linkCard(item){
+  const url = esc(item.url);
+  return '<figure class="card">' +
+           '<a href="' + url + '" target="_blank" rel="noopener" style="display:block;padding:26px 16px;text-align:center;font-size:30px;line-height:1">&#127925;</a>' +
+           '<figcaption class="cap">' +
+             '<div class="link-row">' +
+               '<strong>' + esc(item.title || "Link") + '</strong>' +
+               '<a href="' + url + '" target="_blank" rel="noopener">Open &rarr;</a>' +
+             '</div>' +
+           '</figcaption>' +
+         '</figure>';
+}
+
+/* 图片卡片 */
+function imageCard(item){
+  const src = esc(item.src);
+  return '<figure class="card">' +
+           '<a href="' + src + '" target="_blank" rel="noopener">' +
+             '<img src="' + src + '" alt="' + esc(item.title || "") + '" loading="lazy">' +
+           '</a>' +
+           (item.title ? '<figcaption class="cap"><strong>' + esc(item.title) + '</strong></figcaption>' : '') +
+         '</figure>';
+}
+
+/* 视频卡片 */
+function videoCard(item){
+  const src = esc(item.src);
+  return '<figure class="card">' +
+           '<video controls preload="metadata" playsinline src="' + src + '"></video>' +
+           (item.title ? '<figcaption class="cap"><strong>' + esc(item.title) + '</strong></figcaption>' : '') +
+         '</figure>';
+}
+
+/* 统一渲染 */
+function render(boxId, list, emptyHtml){
+  const box = document.getElementById(boxId);
+  if(!box) return;
+  if(!list || !list.length){
+    box.outerHTML = '<p class="empty">' + emptyHtml + '</p>';
+    return;
+  }
+  box.innerHTML = list.map(function(item){
+    if(item.bvid || item.type === "bili") return biliCard(item);
+    if(item.type === "video") return videoCard(item);
+    if(item.type === "image") return imageCard(item);
+    if(item.type === "link") return linkCard(item);
+    return "";
+  }).join("");
+}
+
+render("music-grid", CONFIG.music,
+  '还没有音乐链接。在 <code>CONFIG.music</code> 里按 <code>{ type:"bili", bvid:"BV号", title:"标题" }</code> 的格式加一行。');
+
+render("fanwork-grid", CONFIG.fanwork,
+  '还没有同人作品。在 <code>CONFIG.fanwork</code> 里加一行，图片放仓库的 <code>fanwork/</code> 文件夹。');
+
+render("feedback-grid", CONFIG.feedback,
+  '还没有反馈视频。在 <code>CONFIG.feedback</code> 里加一行，视频建议挂在 Release 上，src 填完整网址。');
+</script>
+
+</body>
+</html>
